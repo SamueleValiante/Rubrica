@@ -12,6 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Rubrica">
         <activity
+            android:configChanges="orientation|screenSize|screenLayout"
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
