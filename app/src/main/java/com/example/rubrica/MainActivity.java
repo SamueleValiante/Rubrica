@@ -2,23 +2,15 @@ package com.example.rubrica;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
-import android.widget.Adapter;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
-
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -42,10 +34,13 @@ public class MainActivity extends AppCompatActivity {
 
         ModelView modelView = new ViewModelProvider(this).get(ModelView.class);
 
-        ArrayList<Contatto> contatti = new ArrayList<>();
+        ArrayList<Contatto> contatti;
 
         if(!modelView.getContatti().isEmpty())
             contatti = modelView.getContatti();
+        else {
+            contatti = new ArrayList<>();
+        }
 
         ListView listView = findViewById(R.id.listView);
 
@@ -103,6 +98,8 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+
+
         inserisci.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -115,7 +112,7 @@ public class MainActivity extends AppCompatActivity {
                     Contatto c = new Contatto(nomeS, cognomeS, tel, getResources().getDrawable(R.drawable.contacts));
 
                     contatti.add(c);
-
+                    modelView.setContatti(contatti);
                     ca.notifyDataSetChanged();
                 }
 
@@ -137,6 +134,7 @@ public class MainActivity extends AppCompatActivity {
                     public void onClick(DialogInterface dialog, int id)
                     {
                         contatti.remove(c);
+                        modelView.setContatti(contatti);
                         ca.notifyDataSetChanged();
                     }
                 });

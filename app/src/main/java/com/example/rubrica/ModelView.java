@@ -6,10 +6,10 @@ import java.util.ArrayList;
 
 public class ModelView extends ViewModel
 {
-    private String name;
-    private String cognome;
-    private String telefono;
-    private ArrayList<Contatto> contatti;
+    private String name = "";
+    private String cognome = "";
+    private String telefono = "";
+    private ArrayList<Contatto> contatti = new ArrayList<>();
 
     public String getName() {
         return name;
